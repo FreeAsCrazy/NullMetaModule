@@ -263,23 +263,23 @@ layui.use(['table', 'form', 'layer'], function () {
         let uidExcept = normalizeUid(fields.uid_except);
 
         if (uid === 'all') uid = 'all';
-        if (uid === '0') throw new Error('uid 0 会被 VFS 当作全部 UID，请留空表示全部');
-        if (uidExcept === 'all') throw new Error('uid_except 不支持 all');
-        if (uidExcept === '0') throw new Error('uid_except 不能是 0');
+        if (uid === '0') throw new Error('生效uid 0 会被 VFS 当作全部 UID，请留空表示全部');
+        if (uidExcept === 'all') throw new Error('排除uid 不支持 all');
+        if (uidExcept === '0') throw new Error('排除uid 不能是 0');
 
         if (uidExcept && !uid) uid = 'all';
         if (uid && uid !== 'all') {
             const range = parseRange(uid);
-            if (!range || range[1] > 4294967295) throw new Error('uid 格式不合法');
+            if (!range || range[1] > 4294967295) throw new Error('生效uid 格式不合法');
             uid = range[0] === range[1] ? String(range[0]) : `${range[0]}-${range[1]}`;
         }
         if (uidExcept) {
             const except = parseRange(uidExcept);
-            if (!except || except[1] > 4294967295) throw new Error('uid_except 格式不合法');
+            if (!except || except[1] > 4294967295) throw new Error('排除uid 格式不合法');
             if (uid !== 'all') {
                 const scope = parseRange(uid);
                 if (except[0] < scope[0] || except[1] > scope[1]) {
-                    throw new Error('uid_except 必须位于 uid 范围内');
+                    throw new Error('排除uid 必须位于生效uid 范围内');
                 }
             }
             uidExcept = except[0] === except[1] ? String(except[0]) : `${except[0]}-${except[1]}`;
@@ -322,8 +322,8 @@ layui.use(['table', 'form', 'layer'], function () {
                 minWidth: 120,
                 templet: data => data.new_path ? `<span class="nc-path">${escapeHtml(data.new_path)}</span>` : '-'
             },
-            { field: 'uid', title: 'uid', minWidth: 120, templet: data => data.uid ? escapeHtml(data.uid) : '全部' },
-            { field: 'uid_except', title: 'uid_except', minWidth: 120, templet: data => data.uid_except ? escapeHtml(data.uid_except) : '-' },
+            { field: 'uid', title: '生效uid', minWidth: 120, templet: data => data.uid ? escapeHtml(data.uid) : '全部' },
+            { field: 'uid_except', title: '排除uid', minWidth: 120, templet: data => data.uid_except ? escapeHtml(data.uid_except) : '-' },
             {
                 title: '操作',
                 minWidth: 120,
@@ -411,17 +411,17 @@ layui.use(['table', 'form', 'layer'], function () {
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">uid</label>
+                    <label class="layui-form-label">生效uid</label>
                     <div class="layui-input-block">
                         <input type="text" name="uid" value="${escapeHtml(data.uid || '')}" autocomplete="off" class="layui-input" placeholder="留空表示全部，如 1000 或 1000-2000">
-                        <div class="nc-form-tip">对应 --uid，留空表示所有 UID</div>
+                        <div class="nc-form-tip">留空表示所有 UID</div>
                     </div>
                 </div>
                 <div class="layui-form-item">
-                    <label class="layui-form-label">uid_except</label>
+                    <label class="layui-form-label">排除uid</label>
                     <div class="layui-input-block">
                         <input type="text" name="uid_except" value="${escapeHtml(data.uid_except || '')}" autocomplete="off" class="layui-input" placeholder="可选，如 10123 或 10000-19999">
-                        <div class="nc-form-tip">对应 --uid-except，必须位于 uid 范围内</div>
+                        <div class="nc-form-tip">排除 UID，必须位于生效 UID 范围内</div>
                     </div>
                 </div>
                 <div class="nc-form-actions">
