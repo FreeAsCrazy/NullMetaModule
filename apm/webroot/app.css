@@ -1,0 +1,141 @@
+html,
+body {
+    min-height: 100%;
+    background: #f4f6f9;
+}
+
+body {
+    color: #1f2937;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.nc-shell {
+    padding-top: 16px;
+    padding-bottom: 36px;
+}
+
+.nc-header {
+    margin-bottom: 2px;
+}
+
+.nc-title {
+    padding: 4px 0 8px;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.nc-status-card {
+    margin-bottom: 0;
+    border-radius: 10px;
+}
+
+.nc-status-card .layui-card-body {
+    padding: 10px 12px;
+}
+
+.nc-status-label {
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.nc-status-value {
+    margin-top: 2px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 20px;
+    word-break: break-all;
+}
+
+.nc-main-card {
+    margin-top: 15px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.nc-main-card .layui-card-header {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.nc-main-card .layui-card-body {
+    padding: 14px;
+}
+
+.nc-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+}
+
+.layui-table-view {
+    margin-bottom: 0;
+    border-radius: 8px;
+}
+
+.layui-table-cell {
+    height: auto;
+    min-height: 28px;
+    line-height: 22px;
+    white-space: normal;
+    word-break: break-all;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.nc-path {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+}
+
+.nc-path-apm {
+    color: #d93025;
+    font-weight: 600;
+}
+
+.nc-form-wrap {
+    padding: 18px 20px 8px;
+}
+
+.nc-form-wrap .layui-form-label {
+    width: 94px;
+}
+
+.nc-form-wrap .layui-input-block {
+    margin-left: 124px;
+}
+
+.nc-form-tip {
+    margin-top: 4px;
+    color: #6b7280;
+    font-size: 12px;
+    line-height: 18px;
+}
+
+.nc-form-actions {
+    padding: 0 20px 8px;
+    text-align: right;
+}
+
+@media (max-width: 768px) {
+    .nc-shell {
+        padding-top: 8px;
+        padding-bottom: 24px;
+    }
+
+    .nc-title {
+        font-size: 24px;
+        padding-bottom: 4px;
+    }
+
+    .nc-main-card .layui-card-body {
+        padding: 10px;
+    }
+
+    .layui-table-cell {
+        font-size: 12px;
+    }
+}

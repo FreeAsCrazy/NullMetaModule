@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="light dark">
+    <title>VirtualFileSystemControl</title>
+    <link rel="stylesheet" href="./layui/css/layui.css">
+    <link rel="stylesheet" href="./app.css?v=20261216">
+</head>
+<body>
+    <div class="layui-container nc-shell">
+        <div class="layui-row layui-col-space15 nc-header">
+            <div class="layui-col-xs12 layui-col-md8">
+                <div class="nc-title">VirtualFileSystemControl</div>
+            </div>
+            <div class="layui-col-xs12 layui-col-md4">
+                <div class="layui-row layui-col-space10">
+                    <div class="layui-col-xs6">
+                        <div class="layui-card nc-status-card">
+                            <div class="layui-card-body">
+                                <div class="nc-status-label">KPM</div>
+                                <div id="kpm-status" class="nc-status-value">检查中...</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="layui-col-xs6">
+                        <div class="layui-card nc-status-card">
+                            <div class="layui-card-body">
+                                <div class="nc-status-label">规则</div>
+                                <div class="nc-status-value"><span id="rule-count">0</span> 条</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="layui-row">
+            <div class="layui-col-xs12">
+                <div class="layui-card nc-main-card">
+                    <div class="layui-card-header">VFS 规则</div>
+                    <div class="layui-card-body">
+                        <div class="nc-toolbar">
+                            <button class="layui-btn layui-btn-sm" id="btn-refresh-rules">
+                                <i class="layui-icon layui-icon-refresh"></i> 刷新
+                            </button>
+                            <button class="layui-btn layui-btn-sm layui-btn-normal" id="btn-add-rule">
+                                <i class="layui-icon layui-icon-add-1"></i> 新增规则
+                            </button>
+                        </div>
+                        <table id="rules-table" lay-filter="rules-table"></table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="./layui/layui.js"></script>
+    <script src="./app.js?v=20261216"></script>
+</body>
+</html>

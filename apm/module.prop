@@ -1,0 +1,7 @@
+id=VirtualFileSystemControl
+name=VirtualFileSystemControl
+version=0.1
+versionCode=1
+metamodule=true
+author=FreeAsCrazy
+description=控制kpm模块VirtualFileSystem的apm模块
